@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/GoogleChromeLabs/bubblewrap/main/packages/core/twa-manifest-schema.json",
+  "packageId": "com.example.bank",
+  "host": "dims-bank.vercel.app",
+  "name": "Димс Банк",
+  "launcherName": "Димс",
+  "display": "standalone",
+  "themeColor": "#08090D",
+  "themeColorDark": "#08090D",
+  "navigationColor": "#08090D",
+  "navigationColorDark": "#08090D",
+  "navigationDividerColor": "#08090D",
+  "navigationDividerColorDark": "#08090D",
+  "backgroundColor": "#08090D",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://dims-bank.vercel.app/icons/icon-512.png",
+  "maskableIconUrl": "https://dims-bank.vercel.app/icons/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Перевод",
+      "shortName": "Перевод",
+      "url": "/transfer",
+      "chosenIconUrl": "https://dims-bank.vercel.app/icons/icon-192.png"
+    },
+    {
+      "name": "История операций",
+      "shortName": "История",
+      "url": "/history",
+      "chosenIconUrl": "https://dims-bank.vercel.app/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://dims-bank.vercel.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://dims-bank.vercel.app/",
+  "minSdkVersion": 21,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": ["app-release-signed.apk", "app-release-bundle.aab"]
+}

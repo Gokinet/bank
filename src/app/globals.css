@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Тёмная тема — единственная тема приложения */
+    --background: 230 20% 4%;
+    --foreground: 210 25% 97%;
+    --card: 230 16% 7.5%;
+    --card-foreground: 210 25% 97%;
+    --popover: 230 16% 8.5%;
+    --popover-foreground: 210 25% 97%;
+    --primary: 157 72% 52%;
+    --primary-foreground: 160 84% 7%;
+    --secondary: 230 13% 13%;
+    --secondary-foreground: 210 25% 97%;
+    --muted: 230 13% 12%;
+    --muted-foreground: 228 10% 64%;
+    --accent: 230 13% 15%;
+    --accent-foreground: 210 25% 97%;
+    --destructive: 0 74% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 230 13% 16%;
+    --input: 230 13% 18%;
+    --ring: 157 72% 52%;
+    --success: 157 72% 52%;
+    --warning: 38 94% 60%;
+    --radius: 1.15rem;
+    --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Consolas, monospace;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  /* Скрываем стандартные стрелки у полей ввода сумм */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  /* Фон приложения: мягкое изумрудное свечение сверху */
+  .app-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 38% at 50% -6%, hsl(157 72% 52% / 0.16), transparent 70%),
+      radial-gradient(45% 30% at 100% 0%, hsl(199 89% 48% / 0.08), transparent 70%),
+      hsl(var(--background));
+  }
+
+  .surface {
+    @apply rounded-3xl border border-white/[0.06] bg-card/85 shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset,0_20px_50px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl;
+  }
+
+  .surface-soft {
+    @apply rounded-2xl border border-white/[0.05] bg-white/[0.035];
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted-foreground;
+  }
+
+  /* Банковская карта */
+  .bank-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.6rem;
+    padding: 1.35rem;
+    color: #ecfdf5;
+    background:
+      radial-gradient(120% 140% at 0% 0%, rgba(52, 211, 153, 0.45) 0%, rgba(52, 211, 153, 0) 45%),
+      radial-gradient(100% 120% at 100% 100%, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0) 50%),
+      linear-gradient(140deg, #0f2b26 0%, #0b1a20 45%, #0c1222 100%);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.12) inset,
+      0 28px 60px -28px rgba(16, 185, 129, 0.45),
+      0 18px 40px -24px rgba(0, 0, 0, 0.9);
+  }
+
+  .bank-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 14px 14px;
+    mask-image: linear-gradient(120deg, transparent 30%, black 100%);
+    pointer-events: none;
+  }
+
+  .bank-card-chip {
+    width: 2.5rem;
+    height: 1.85rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, #f5e7b2 0%, #c8a54a 45%, #f7ecbf 100%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+    position: relative;
+  }
+
+  .bank-card-chip::before,
+  .bank-card-chip::after {
+    content: '';
+    position: absolute;
+    background: rgba(60, 45, 10, 0.35);
+  }
+
+  .bank-card-chip::before {
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+  }
+
+  .bank-card-chip::after {
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .skeleton-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .skeleton-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .amount {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .pb-nav {
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
